@@ -14,9 +14,9 @@ spec:
     spec:
       containers:
       - name: bank-backend-container
-        image: supportcloud160/bank-app-backend:b219162  # Replace this with your Docker image name
+        image: youngyz1/bank-backendapi:latest  # Updated to your Docker Hub image
         ports:
-        - containerPort: 8080  # Replace with your app's port if necessary
+        - containerPort: 8080  # Your app's port
         env:
         - name: DB_HOST
           valueFrom:
@@ -33,7 +33,6 @@ spec:
             configMapKeyRef:
               name: bank-backend-config
               key: DB_NAME
-              
         - name: DB_USERNAME
           valueFrom:
             secretKeyRef:
@@ -44,4 +43,3 @@ spec:
             secretKeyRef:
               name: bank-backend-secret
               key: DB_PASSWORD
-

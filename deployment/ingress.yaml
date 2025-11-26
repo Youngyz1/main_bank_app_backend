@@ -19,7 +19,7 @@
 #                 number: 80  # The internal port for your service
 #   tls:
 #     - hosts:
-#         - your-domain.com  # Replace with your domain name
+#         - ofiliyoungyz.online  # Replace with your domain name
 #       secretName: bank-backend-tls-secret  # The name of the secret containing the TLS certificate
 
 

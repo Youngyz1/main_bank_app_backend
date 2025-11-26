@@ -1,20 +1,25 @@
-# Use the khipu/openjdk17-alpine base image
-FROM khipu/openjdk17-alpine
+# Stage 1: Build the Java application using Maven
+FROM maven:3.9.6-amazoncorretto-17 AS build
 
-# Set the working directory inside the container.
+# Set working directory
 WORKDIR /app
 
-# Copy the pom.xml and any other necessary files for building the application
-COPY pom.xml /app/pom.xml
+# Copy pom.xml first (for caching dependencies)
+COPY pom.xml .
 
-# Copy the source code into the container
-COPY src /app/src
+# Copy backend source code
+COPY src ./src
 
-# Install Maven (if not already included in the base image)
-RUN apk add --no-cache maven
-
-# Package the application using Maven
+# Build the JAR
 RUN mvn clean package -DskipTests
 
-# Run the application
-CMD ["java", "-jar", "target/online-banking-system-0.0.1-SNAPSHOT.jar"]
+# Stage 2: Run the application using JDK only (no Maven)
+FROM amazoncorretto:17-alpine
+
+WORKDIR /app
+
+# Copy built JAR from builder stage
+COPY --from=build /app/target/online-banking-system-0.0.1-SNAPSHOT.jar app.jar
+
+# Run the backend
+CMD ["java", "-jar", "app.jar"]
