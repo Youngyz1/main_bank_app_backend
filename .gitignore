@@ -32,5 +32,9 @@ build/
 ### VS Code ###
 .vscode/
 
-
 backend-key
+
+# Secret files (ignore to comply with GitHub push protection)
+.env
+deployment/secret.yaml
+src/main/resources/application.properties
