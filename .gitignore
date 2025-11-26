@@ -38,3 +38,4 @@ backend-key
 .env
 deployment/secret.yaml
 src/main/resources/application.properties
+temp-repo/
